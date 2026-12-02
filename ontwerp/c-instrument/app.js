@@ -193,17 +193,17 @@
   function declMeter(status) {
     var idx = Math.max(0, RK.STAPPEN_DECL.indexOf(status)), segs = '', nrs = '';
     for (var i = 0; i < 3; i++) {
-      var a1 = 180 + i * 61.33, a2 = a1 + 57.33, mid = (a1 + a2) / 2, p = pol(110, 112, 66, mid);
-      segs += '<path d="' + boog(110, 112, 86, a1, a2) + '" class="dial-seg' + (i < idx ? ' dial-seg--klaar' : i === idx ? ' dial-seg--nu' : '') + '"/>';
+      var a1 = 180 + i * 61.33, a2 = a1 + 57.33, mid = (a1 + a2) / 2, p = pol(110, 118, 104, mid);
+      segs += '<path d="' + boog(110, 118, 84, a1, a2) + '" class="dial-seg' + (i < idx ? ' dial-seg--klaar' : i === idx ? ' dial-seg--nu' : '') + '"/>';
       nrs += '<text x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '" class="dial-nr' + (i === idx ? ' dial-nr--nu' : '') + '">' + (i + 1) + '</text>';
     }
-    var na = 180 + idx * 61.33 + 28.67, tip = pol(110, 112, 80, na), staart = pol(110, 112, 14, na + 180);
+    var na = 180 + idx * 61.33 + 28.67, tip = pol(110, 118, 76, na), staart = pol(110, 118, 14, na + 180);
     var stappen = RK.STAPPEN_DECL.map(function (k, i) {
       return '<li' + (i === idx ? ' aria-current="step"' : '') + '><span class="nr">' + (i + 1) + '</span><span>' + RK.DECL_STATUS[k].label + (k === 'bevestigd' ? ' (alleen met bewijs)' : '') + '</span></li>';
     }).join('');
-    return '<div class="dial"><svg viewBox="0 0 220 124" aria-hidden="true" focusable="false">' + segs + nrs +
+    return '<div class="dial"><svg viewBox="0 0 220 132" aria-hidden="true" focusable="false">' + segs + nrs +
       '<line x1="' + staart[0].toFixed(1) + '" y1="' + staart[1].toFixed(1) + '" x2="' + tip[0].toFixed(1) + '" y2="' + tip[1].toFixed(1) + '" class="dial-naald"/>' +
-      '<circle cx="110" cy="112" r="9" class="dial-as"/></svg>' +
+      '<circle cx="110" cy="118" r="9" class="dial-as"/></svg>' +
       '<p class="dial-status"><strong>' + RK.DECL_STATUS[RK.STAPPEN_DECL[idx]].label + '</strong><span>' + RK.DECL_STATUS[RK.STAPPEN_DECL[idx]].uitleg + '</span></p>' +
       '<ol class="dial-stappen" aria-label="Stappen van de declaratie">' + stappen + '</ol></div>';
   }
@@ -241,8 +241,17 @@
     var van = rit ? rit.van : opties.van, nr = rit ? rit.naar : opties.naar;
     function pos(p) { return 'left:' + (p[0] / 4).toFixed(2) + '%;top:' + (p[1] / 2.6).toFixed(2) + '%'; }
     var labels = '';
-    if (a) labels += '<span class="kaart-plek kaart-plek--' + (a[0] > 240 ? 'l' : 'r') + '-o" style="' + pos(a) + '" aria-hidden="true">' + esc(van) + '</span>';
-    if (b) labels += '<span class="kaart-plek kaart-plek--' + (b[0] > 240 ? 'l' : 'r') + '-' + (b[1] < 70 ? 'o' : 'b') + '" style="' + pos(b) + '" aria-hidden="true">' + esc(nr) + '</span>';
+    // Label naast het punt, aan de kant die van de route af ligt; anders erboven of eronder.
+    function plaats(p, q) {
+      var rechts = p[0] >= q[0];
+      if (rechts && 400 - p[0] > 100) return 'r-m';
+      if (!rechts && p[0] > 100) return 'l-m';
+      return p[1] > 130 ? (260 - p[1] > 46 ? 'c-o' : 'c-b') : (p[1] > 46 ? 'c-b' : 'c-o');
+    }
+    if (a && b) {
+      labels += '<span class="kaart-plek kaart-plek--' + plaats(a, b) + '" style="' + pos(a) + '" aria-hidden="true">' + esc(van) + '</span>';
+      labels += '<span class="kaart-plek kaart-plek--' + plaats(b, a) + '" style="' + pos(b) + '" aria-hidden="true">' + esc(nr) + '</span>';
+    }
     if (gaten.length === 2 && rit) labels += '<span class="kaart-gat" style="' + pos([(gaten[0][0] + gaten[1][0]) / 2, (gaten[0][1] + gaten[1][1]) / 2]) + '" aria-hidden="true">' + ic('gpsgat') + 'GPS-gat ' + F.getal1(rit.gatKm) + ' km</span>';
     return '<figure class="kaart"><div class="kaartvak">' + svg + labels + '<span class="kaart-chip" aria-hidden="true">Kaartvoorbeeld</span></div>' + legenda(opties) + '</figure>';
   }
@@ -259,9 +268,9 @@
   function ritRij(r) {
     return '<li><a class="rit-rij" href="#rit" data-rit="' + r.id + '">' +
       '<span class="rit-tijd mono">' + r.start + '</span>' +
-      '<span class="rit-hoofd"><span class="rit-route">' + esc(r.van) + PIJL + esc(r.naar) + '</span>' +
-      '<span class="rit-tags">' + soortTag(r.soort) + statusTag(r.status) + (r.gps === 'gat' ? '<span class="status">' + lamp('amber', 'gpsgat', 'lamp--klein') + 'GPS-gat</span>' : '') + '</span></span>' +
-      '<span class="rit-km mono">' + F.getal1(r.km) + '<small> km</small></span>' + ic('chevron', 'ic-chevron') + '</a></li>';
+      '<span class="rit-route">' + esc(r.van) + PIJL + esc(r.naar) + '</span>' +
+      '<span class="rit-km mono">' + F.getal1(r.km) + '<small> km</small></span>' + ic('chevron', 'ic-chevron') +
+      '<span class="rit-tags">' + soortTag(r.soort) + statusTag(r.status) + (r.gps === 'gat' ? '<span class="status">' + lamp('amber', 'gpsgat', 'lamp--klein') + 'GPS-gat</span>' : '') + '</span></a></li>';
   }
   function ritLijst(lijst) {
     if (!lijst.length) return '<p class="leeg-tekst">Geen ritten met deze keuze.</p>';
@@ -273,9 +282,9 @@
     o = o || {};
     if (!lijst.length) return '<p class="leeg-tekst">Geen ritten met deze keuze.</p>';
     return '<table class="tabel"><caption class="vh">' + (o.titel || 'Ritten') + '</caption><thead><tr>' +
-      '<th scope="col">Datum</th><th scope="col">Tijd</th><th scope="col">Rit</th><th scope="col" class="r">Afstand</th><th scope="col">Soort</th><th scope="col">Status</th>' + (o.bestuurder === false ? '' : '<th scope="col">Bestuurder</th>') +
+      '<th scope="col">Datum</th>' + (o.tijd === false ? '' : '<th scope="col">Tijd</th>') + '<th scope="col">Rit</th><th scope="col" class="r">Afstand</th><th scope="col">Soort</th><th scope="col">Status</th>' + (o.bestuurder === false ? '' : '<th scope="col">Bestuurder</th>') +
       '</tr></thead><tbody>' + lijst.map(function (r) {
-        return '<tr data-rit="' + r.id + '"><td class="nowrap">' + F.datum(r.datum) + '</td><td class="mono nowrap">' + r.start + '–' + r.eind + '</td>' +
+        return '<tr data-rit="' + r.id + '"><td class="nowrap">' + F.datum(r.datum) + '</td>' + (o.tijd === false ? '' : '<td class="mono nowrap">' + r.start + '–' + r.eind + '</td>') +
           '<td><a class="rij-link" href="#rit" data-rit="' + r.id + '">' + esc(r.van) + PIJL + esc(r.naar) + (r.gps === 'gat' ? '<span class="tabel-noot">' + ic('gpsgat') + 'GPS-gat</span>' : '') + (r.handmatig ? '<span class="tabel-noot">Handmatig</span>' : '') + '</a></td>' +
           '<td class="r mono nowrap">' + F.km(r.km) + '</td><td>' + soortTag(r.soort) + '</td><td>' + statusTag(r.status) + '</td>' +
           (o.bestuurder === false ? '' : '<td>' + esc(r.bestuurder || '') + '</td>') + '</tr>';
@@ -423,7 +432,7 @@
       '<div class="dash-vak">' + maandMeters('2026-11') + '</div>' +
       '<div class="dash-vak">' + declBlok({ link: true }) + '</div></section>' +
       '<div class="raster-home">' +
-      '<section class="plaat" aria-labelledby="k-recent"><div class="plaat-kopregel"><h2 id="k-recent">Laatste ritten</h2><a class="knop knop--klein" href="#ritten" data-ga="ritten">Alle ritten' + ic('pijlR') + '</a></div>' + rittenTabel(RK.ritten({}).slice(0, 8), { titel: 'Laatste ritten' }) + '</section>' +
+      '<section class="plaat" aria-labelledby="k-recent"><div class="plaat-kopregel"><h2 id="k-recent">Laatste ritten</h2><a class="knop knop--klein" href="#ritten" data-ga="ritten">Alle ritten' + ic('pijlR') + '</a></div>' + rittenTabel(RK.ritten({}).slice(0, 8), { titel: 'Laatste ritten', bestuurder: false, tijd: false }) + '</section>' +
       '<div class="kolom">' + aandachtPlaat() + autoStartRegel() + '</div></div>';
     return scherm(ctx, {
       titel: 'Hallo ' + esc(D.gebruiker.voornaam), boven: F.datumLang(D.vandaag), inhoud: inhoud, kopKolom: true,
@@ -665,7 +674,7 @@
       rij('Totaal', '<strong class="mono">' + F.km(d.zakelijkKm) + '</strong>') +
       rij('Vergoeding', S.vergoeding && d.bedrag != null ? '<span class="mono">' + F.euro(d.bedrag) + '</span> <span class="klein">' + F.euro(d.tarief.bedrag) + ' per km, voorbeeld</span>' : 'Niet meegestuurd') + '</dl></section>';
     var regels = '<section class="plaat" aria-labelledby="k-regels"><h2 class="plaat-kop" id="k-regels">Regels (' + d.ritten.length + ')</h2><ol class="regels">' + d.ritten.slice().reverse().map(function (r) {
-      return '<li><span class="mono">' + F.datumKort(r.datum) + '</span><span>' + esc(r.van) + PIJL + esc(r.naar) + '<span class="klein">' + esc(r.doel || '') + '</span></span><span class="mono">' + F.getal1(r.km) + '</span></li>';
+      return '<li><span class="mono">' + F.datumKort(r.datum) + '</span><span><span>' + esc(r.van) + PIJL + esc(r.naar) + '</span><span class="klein">' + esc(r.doel || '') + '</span></span><span class="mono">' + F.getal1(r.km) + '</span></li>';
     }).join('') + '</ol><p class="regels-totaal"><span>Totaal</span><strong class="mono">' + F.km(d.zakelijkKm) + '</strong></p></section>';
     var mee = '<section class="plaat" aria-labelledby="k-mee"><h2 class="plaat-kop" id="k-mee">Wat gaat mee</h2><ul class="mee">' +
       '<li class="ja">' + ic('check') + '<span>Zakelijke ritten: datum, van en naar, km en doel</span></li>' +
@@ -874,9 +883,9 @@
   R.leeg = function (ctx) {
     var web = ctx.vorm === 'web';
     var instr = '<section class="instrument" aria-label="Nog geen ritten"><div class="inst-kop"><p class="inst-label">Ritten</p><p class="inst-sub">nog niets opgenomen</p></div>' +
-      '<div class="teller teller-leeg" role="img" aria-label="Nog geen ritten">' + '<span class="trommel"><span class="strook">' + STROOK + '</span></span>'.repeat(3) + '<span class="teller-km">ritten</span></div>' +
+      '<div class="teller teller-leeg" role="img" aria-label="Nog geen ritten">' + ('<span class="trommel"><span class="strook">' + STROOK + '</span></span>').repeat(3) + '<span class="teller-km">ritten</span></div>' +
       '<p class="inst-noot">' + ic('info') + '<span>Hier komen je ritten te staan, met de kilometers per maand.</span></p></section>';
-    var actie = web ? handmatigKnop('knop--hoofd knop--breed') : startKnop('Start je eerste rit');
+    var actie = web ? handmatigKnop('knop--hoofd knop--breed') : startKnop('Start je eerste rit').replace('class="knop-start"', 'class="knop-start knop-start--lang"');
     var inhoud = instr + actie;
     if (ctx.breed) return scherm(ctx, { titel: 'Welkom, ' + esc(D.gebruiker.voornaam), sub: 'Nog geen ritten. Fijn dat je er bent.', inhoud: '<div class="kolommen"><div class="kolom">' + inhoud + '</div><div class="kolom"></div></div>' });
     return scherm(ctx, { merkbalk: true, titel: 'Welkom, ' + esc(D.gebruiker.voornaam), sub: 'Nog geen ritten. Fijn dat je er bent.', inhoud: inhoud });
