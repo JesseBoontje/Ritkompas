@@ -1129,6 +1129,18 @@ button.inst-rij { width: 100%; background: none; border: 0; border-bottom: 1px s
 .tabel td.r, .tabel th.r { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
 .tabel tfoot td { font-weight: 700; border-bottom: 0; padding-top: 14px; }
 
+/* ---------- Aanvullingen ---------- */
+.s-vol--na { --piek: 600px; }
+.invoer--teller {
+  font: 700 2.75rem/1 var(--f-kop); letter-spacing: .14em; text-align: center;
+  min-height: 84px; font-variant-numeric: tabular-nums; background: #0E1110;
+}
+.invoer--teller::placeholder { color: #6F6757; }
+.ico-inline { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; }
+.tabel-link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; color: var(--zand); text-decoration-color: rgba(239, 227, 200, .35); text-underline-offset: 4px; }
+.tabel-link:hover { color: var(--oker-licht); }
+.tabel td { padding-top: 4px; padding-bottom: 8px; }
+
 /* ---------- Kleine schermen ---------- */
 @media (max-width: 370px) {
   h1 { font-size: 2rem; }
