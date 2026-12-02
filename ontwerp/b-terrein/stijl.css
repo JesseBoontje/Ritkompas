@@ -325,7 +325,7 @@ h1:focus { outline: none; }
 .s-pagina .inhoud { position: relative; z-index: 1; padding: 4px 20px calc(var(--tab-ruimte) + 24px); }
 .s-pagina--zonder-tabs .inhoud { padding-bottom: calc(40px + var(--veilig-onder)); }
 .pagina-kop { margin: 6px 0 20px; }
-.pagina-kop p { color: var(--zand-gedempt); margin-top: 10px; }
+.pagina-kop p:not(.bordje) { color: var(--zand-gedempt); margin-top: 10px; }
 
 /* Intro: aanmelden */
 .s-intro .intro-beeld { position: relative; height: calc(330px + var(--veilig-boven)); overflow: hidden; background: #141917; }
@@ -372,7 +372,8 @@ h1:focus { outline: none; }
   position: absolute; inset: 21%;
   border-radius: 50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  background: radial-gradient(circle at 50% 32%, var(--oker-licht) 0, var(--oker) 55%, var(--oker-donker) 100%);
+  background-color: var(--oker);
+  background-image: radial-gradient(circle at 50% 32%, var(--oker-licht) 0, var(--oker) 55%, var(--oker-donker) 100%);
   color: var(--op-oker);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -5px 12px rgba(0, 0, 0, .25), 0 0 0 5px #151917;
   transition: transform .12s;
@@ -385,7 +386,8 @@ h1:focus { outline: none; }
 .kompas:focus-visible { outline: none; }
 .kompas:focus-visible .b-ring { stroke: var(--oker); stroke-width: 5; }
 .kompas--stop .kompas-kern {
-  background: radial-gradient(circle at 50% 30%, #F6A47F 0, var(--signaal) 58%, #D46D41 100%);
+  background-color: var(--signaal);
+  background-image: radial-gradient(circle at 50% 30%, #F6A47F 0, var(--signaal) 58%, #D46D41 100%);
 }
 .kompas--stop .kk-groot { font-size: 1.875rem; }
 .kompas--stop .bezel .b-draai { transform-origin: 100px 100px; animation: zoek 16s ease-in-out infinite alternate; }
@@ -486,12 +488,12 @@ h1:focus { outline: none; }
   white-space: nowrap;
 }
 .badge .ico { width: 17px; height: 17px; }
-.badge--zakelijk { color: var(--oker); background: rgba(226, 169, 59, .13); }
-.badge--prive { color: var(--mos); background: rgba(166, 207, 143, .12); }
+.badge--zakelijk { color: var(--oker-licht); background: rgba(226, 169, 59, .08); }
+.badge--prive { color: var(--mos); background: rgba(166, 207, 143, .08); }
 .badge--open { color: var(--klei-licht); background: transparent; border: 1px dashed var(--klei-licht); }
 .badge--ontvangen { color: var(--mos); }
-.badge--controle, .badge--gat { color: var(--signaal); background: rgba(240, 138, 93, .12); }
-.badge--wacht, .badge--lokaal { color: var(--water); background: rgba(127, 184, 204, .1); }
+.badge--controle, .badge--gat { color: #F7A27C; background: rgba(240, 138, 93, .08); }
+.badge--wacht, .badge--lokaal { color: #97CADB; background: rgba(127, 184, 204, .07); }
 .badge--uit { color: var(--zand-gedempt); border: 1px dashed var(--rand-invoer); background: transparent; }
 
 /* Statusladder: een pad met wegpunten */
@@ -971,7 +973,7 @@ button.inst-rij { width: 100%; background: none; border: 0; border-bottom: 1px s
 .adres-naam { font-weight: 600; }
 .adres-straat { font-size: .9375rem; color: var(--zand-gedempt); }
 .adres .segment-opties { --n: 2; }
-.adres .segment label > span { min-height: 46px; }
+.adres .segment label > span { min-height: 50px; }
 
 /* Lege toestand en laden */
 .leeg-beeld { position: relative; height: 210px; margin: 0 -20px 6px; overflow: hidden; }
@@ -1071,7 +1073,7 @@ button.inst-rij { width: 100%; background: none; border: 0; border-bottom: 1px s
 .d-breed { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; padding: 36px 40px 64px; }
 .d-breed-kop { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
 .d-breed-kop h1 { font-size: 3rem; }
-.d-breed-kop p { color: var(--zand-gedempt); margin-top: 8px; max-width: 640px; }
+.d-breed-kop p:not(.bordje) { color: var(--zand-gedempt); margin-top: 8px; max-width: 640px; }
 .d-breed-kop .knoppen { margin: 0; grid-auto-flow: column; }
 .d-breed-kop .knop--hoofd { width: auto; padding: 0 28px; }
 .d-breed-kop .knop--tweede { width: auto; }
@@ -1114,7 +1116,7 @@ button.inst-rij { width: 100%; background: none; border: 0; border-bottom: 1px s
 .d-horizon > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .d-horizon-tekst { position: absolute; left: 36px; bottom: 32px; z-index: 2; }
 .d-horizon-tekst h1 { font-size: 3.5rem; text-shadow: 0 2px 16px rgba(0, 0, 0, .6); }
-.d-horizon-tekst p { color: var(--zand); margin-top: 6px; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+.d-horizon-tekst p:not(.bordje) { color: var(--zand); margin-top: 6px; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
 
 /* Mijn Jeep mobiel: horizonband */
 .jeep-band { position: relative; height: calc(250px + var(--veilig-boven)); overflow: hidden; background: #141917; }
