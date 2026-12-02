@@ -139,7 +139,8 @@ h1:focus-visible, h1:focus { outline: none; }
 .merkbalk-datum { font-size: 1rem; font-weight: 700; color: var(--grafiet-2); letter-spacing: .02em; }
 .woordmerk { font-weight: 800; letter-spacing: -.012em; }
 
-.logo { display: block; flex: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+.logo { display: block; flex: none; width: 40px; height: 40px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+.plaat-kop .logo { width: 36px; height: 36px; }
 
 /* Terugbalk met de grote knop "← Start" */
 .terugbalk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -260,7 +261,7 @@ h1:focus-visible, h1:focus { outline: none; }
   align-self: center; padding: 0 8px 0 6px;
   font: 700 1rem/1 var(--letter); letter-spacing: .06em; color: var(--inst-tekst-2);
 }
-.teller-leeg .trommel { color: #4A5155; }
+.teller-leeg .trommel { color: #8F989C; }
 
 /* ---------- Controlelampjes ---------- */
 .lamp {
