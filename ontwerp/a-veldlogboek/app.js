@@ -214,7 +214,7 @@
     var lg = '<ul class="legenda">';
     if (!o.alleenBerekend) lg += '<li><svg viewBox="0 0 44 12" aria-hidden="true"><path class="lg-gps" d="M3 6h38"/></svg><span>Opgenomen GPS-route</span></li>';
     lg += '<li><svg viewBox="0 0 44 12" aria-hidden="true"><path class="lg-berekend" d="M3 6h38"/></svg><span>Berekende route' + (o.alleenBerekend ? ' (voorbeeld)' : ', ter vergelijking') +
-      (!o.alleenBerekend && !o.berekend ? ' <em>nu verborgen</em>' : '') + '</span></li>';
+      (!o.alleenBerekend && !o.berekend ? ' <em>(nu verborgen)</em>' : '') + '</span></li>';
     if (!o.alleenBerekend) lg += '<li><svg viewBox="0 0 44 12" aria-hidden="true"><path class="lg-gps" d="M3 6h9M32 6h9"/><circle class="lg-gat" cx="15" cy="6" r="3.4"/><circle class="lg-gat" cx="29" cy="6" r="3.4"/></svg><span>GPS-gat: open gelaten, niet ingevuld</span></li>';
     lg += '<li><svg viewBox="0 0 44 12" aria-hidden="true"><circle class="lg-punt" cx="10" cy="6" r="4.5"/><rect class="lg-punt" x="27" y="1.5" width="9" height="9" rx="1.5"/></svg><span>Vertrek en aankomst</span></li></ul>';
     return '<figure class="kaartvak' + (o.kl ? ' ' + o.kl : '') + '">' +
@@ -396,7 +396,7 @@
       '<div class="veld"><label for="email">E-mailadres</label><input id="email" name="email" type="email" inputmode="email" autocomplete="username" value="' + esc(D.gebruiker.email) + '"></div>' +
       '<div class="veld"><label for="ww">Wachtwoord</label><div class="ww-rij"><input id="ww" name="ww" type="password" autocomplete="current-password" value="voorbeeld">' +
       '<button type="button" class="ww-knop" data-actie="toon-ww" aria-controls="ww" aria-pressed="false">' + ic('oog') + '<span>Tonen</span></button></div></div>' +
-      vinkje('blijven', 'Ingelogd blijven', staat.blijven, 'Je hoeft dan niet steeds opnieuw in te loggen.', 'data-wissel="blijven"') +
+      vinkje('blijven', 'Ingelogd blijven', staat.blijven, null, 'data-wissel="blijven"') +
       '<button class="hoofdknop" type="submit">' + ic('slot') + '<span>Inloggen</span></button>' +
       '<a class="tekstknop" href="#wachtwoord" data-ga="wachtwoord">Wachtwoord vergeten?</a></form>', true);
   };
@@ -439,16 +439,15 @@
     var recent = RK.ritten().slice(0, ctx.breed ? 6 : 3);
     var teller = D.tellerControles[0];
     return '<div class="kop-blok"><p class="datumregel">' + hoofd(F.datumLang(D.vandaag)) + '</p><h1>Overzicht</h1></div>' +
-      '<div class="home-raster"><div class="home-hoofd">' +
-      '<section class="sectie">' + rubriek('November 2026') + totaalPlaten(nov) + '</section>' +
-      '<section class="sectie">' + rubriek('Laatste ritten') + '<div class="grootboek">' + gbKop() + grootboekRijen(recent) + '</div>' +
-      '<a class="knop" href="#ritten" data-ga="ritten">' + ic('boek') + '<span>Alle ritten</span></a></section></div>' +
-      '<div class="home-zij">' +
+      '<div class="home-raster"><div class="home-zij">' +
       '<button type="button" class="hoofdknop" data-actie="toevoegen">' + ic('plus') + '<span>Rit handmatig toevoegen</span></button>' +
       '<div class="app-noot">' + ic('telefoon') + '<p><strong>Ritten opnemen doe je met de iPhone-app.</strong> Een website kan niet op de achtergrond je route bijhouden.</p></div>' +
       aandacht() +
       plaat({ kl: 'kmplaat', label: 'Kilometerstand Mijn Jeep', inhoud: odometer(teller.stand), onder: 'Afgelezen ' + F.datumKort(teller.datum) + ' · ' + teller.bron }) +
-      '</div></div>';
+      '</div><div class="home-hoofd">' +
+      '<section class="sectie">' + rubriek('November 2026') + totaalPlaten(nov) + '</section>' +
+      '<section class="sectie">' + rubriek('Laatste ritten') + '<div class="grootboek">' + gbKop() + grootboekRijen(recent) + '</div>' +
+      '<a class="knop" href="#ritten" data-ga="ritten">' + ic('boek') + '<span>Alle ritten</span></a></section></div></div>';
   }
   function alleenInApp(ctx) {
     return kopBlok('Rit opnemen', 'Opnemen gaat in de app') +
@@ -459,7 +458,7 @@
       '<a class="knop" href="#ritten" data-ga="ritten">' + ic('boek') + '<span>Naar je ritten</span></a></div>';
   }
   R['home-rit'] = function (ctx) {
-    if (ctx.vorm === 'web') return schil(ctx, alleenInApp(ctx));
+    if (ctx.vorm === 'web') return schil(ctx, alleenInApp(ctx), { kl: 'blad-smal' });
     var l = RK.ritLive();
     var inhoud =
       '<div class="kop-blok"><p class="datumregel">Vandaag · ' + F.datumKort(D.vandaag) + '</p><h1>Rit loopt</h1></div>' +
@@ -475,7 +474,7 @@
       '<div class="liveact-scherm" aria-hidden="true"><div class="liveact-klok">8:14</div><div class="liveact-kaart">' +
       '<div class="liveact-kop">' + logoMerk() + '<span>RitKompas</span><span class="liveact-rec">● Rit loopt</span></div>' +
       '<div class="liveact-cijfers"><span><b data-live="duur">' + l.duur + '</b> duur</span><span><b data-live="km">' + l.kmTekst + '</b> km</span></div></div></div></figure>';
-    return schil(ctx, inhoud);
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
   function vers() { return Date.now() - staat.gestempeld < 700 ? ' is-vers' : ''; }
   function keuzeKnoppen(r, ga, groot) {
@@ -507,7 +506,7 @@
       '<section class="sectie">' + rubriek('Status') + ladder(['lokaal', 'wacht', 'ontvangen'], r.status, RK.STATUS, { lokaal: 'Op deze iPhone', wacht: 'Gaat vanzelf, nooit dubbel', ontvangen: 'In je account' }) +
       '<p class="status-zin" role="status">Status: <strong>' + RK.STATUS[r.status].label + '</strong></p></section>' +
       (gekozen ? '<a class="hoofdknop" href="#home" data-ga="home">' + ic('vink') + '<span>Klaar</span></a>' : '');
-    return schil(ctx, inhoud);
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
   function recenteDoelen() {
     var gezien = {}, uit = [];
@@ -534,7 +533,7 @@
           ? '<button type="button" class="knop" data-actie="later">' + ic('klok') + '<span>Later kiezen</span></button><p class="noot">De rit blijft op ‘Nog kiezen’ en telt niet vanzelf als zakelijk.</p>'
           : '<a class="hoofdknop" href="#home-na" data-ga="home-na">' + ic('vink') + '<span>Klaar</span></a>') +
       '<p class="siri-tip">' + ic('mic') + '<span>Tip: zeg tegen Siri <strong>“Zakelijk in RitKompas”</strong>.</span></p>';
-    return schil(ctx, inhoud);
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
 
   /* ---------- Ritten ---------- */
@@ -708,8 +707,8 @@
     }).join('');
     return '<article class="document" aria-label="Declaratie ' + d.nummer + '">' +
       '<header class="doc-kop"><div class="doc-merk">' + logoMerk() + '<div><p class="doc-titel">Declaratie kilometers</p><p class="doc-sub">Opgesteld met RitKompas</p></div></div>' +
-      '<dl class="doc-nummer"><div><dt>Nummer</dt><dd class="mono">' + d.nummer + '</dd></div><div><dt>Versie</dt><dd>1 · voorbereid</dd></div></dl></header>' +
-      '<span class="doc-stempel" aria-hidden="true">Voorbeeld</span>' +
+      '<dl class="doc-nummer"><div><dt>Nummer</dt><dd class="mono">' + d.nummer + '</dd></div><div><dt>Versie</dt><dd>1 · voorbereid</dd></div></dl>' +
+      '<span class="doc-stempel" aria-hidden="true">Voorbeeld</span></header>' +
       '<dl class="doc-gegevens"><div><dt>Aan</dt><dd>' + esc(D.declaraties[0].ontvanger) + '</dd></div>' +
       '<div><dt>Van</dt><dd>' + esc(D.gebruiker.naam) + '</dd></div>' +
       '<div><dt>Periode</dt><dd>' + hoofd(d.periode) + '</dd></div>' +
@@ -854,13 +853,13 @@
     var inhoud = kopBlok('Mijn Jeep', 'Tellerstand invoeren') +
       '<form id="tellerformulier" class="formulier teller-form" data-ga="jeep" novalidate>' +
       '<div class="veld"><label for="stand">Tellerstand <span class="label-sub">in hele kilometers</span></label>' +
-      '<div class="teller-invoer"><input id="stand" name="stand" type="text" inputmode="numeric" autocomplete="off" placeholder="' + F.teller(vorige.stand + 74) + '" aria-describedby="stand-check"><span aria-hidden="true">km</span></div>' +
+      '<div class="teller-invoer"><input id="stand" name="stand" type="text" inputmode="numeric" autocomplete="off" placeholder="Typ de stand" aria-describedby="stand-check"><span aria-hidden="true">km</span></div>' +
       '<p class="check" id="stand-check" aria-live="polite">' + ic('info') + '<span>Vorige stand: <strong>' + F.teller(vorige.stand) + ' km</strong> op ' + F.datumKort(vorige.datum) + '. De nieuwe stand moet hoger zijn.</span></p></div>' +
       '<div class="veld"><label for="tdatum">Datum</label><input id="tdatum" name="datum" type="date" value="' + D.vandaag + '" max="' + D.vandaag + '"></div>' +
       '<div class="fotoplek fotoplek-klein">' + ic('foto') + '<p><strong>Foto van de teller (later)</strong><span>Straks kun je een foto als bewijs bewaren.</span></p></div>' +
       '<div class="knoppen-stapel"><button class="hoofdknop" type="submit">' + ic('vink') + '<span>Opslaan</span></button>' +
       '<a class="knop" href="#jeep" data-ga="jeep">Annuleren</a></div></form>';
-    return schil(ctx, inhoud);
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
 
   /* ---------- Instellingen ---------- */
@@ -938,8 +937,8 @@
       '<div class="leeg-vel" aria-hidden="true">' + gbKop() + regels + '<span class="leeg-merk">' + logoMerk() + '</span></div>' +
       '<p class="rustig">Je logboek is nog leeg. ' + (web ? 'Voeg een rit toe, of neem ritten op met de iPhone-app.' : 'Je eerste rit komt hier te staan.') + '</p>' +
       (web ? '<button type="button" class="hoofdknop" data-actie="toevoegen">' + ic('plus') + '<span>Rit handmatig toevoegen</span></button>'
-        : '<button type="button" class="hoofdknop hoofdknop-start" data-actie="start-rit">' + ic('play') + '<span>Start je eerste rit</span></button>');
-    return schil(ctx, inhoud);
+        : '<button type="button" class="hoofdknop hoofdknop-start hoofdknop-lang" data-actie="start-rit">' + ic('play') + '<span>Start je eerste rit</span></button>');
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
   R.offline = function (ctx) {
     var web = ctx.vorm === 'web', wacht = RK.ritten({ status: 'wacht' });
@@ -949,7 +948,7 @@
       plaat({ kl: 'wachtplaat', label: 'Wacht op verzending', waarde: wacht.length, eenheid: wacht.length === 1 ? 'rit wacht' : 'ritten wachten', onder: 'Gaat vanzelf weg. Nooit dubbel.' }) +
       '<div class="grootboek grootboek-los">' + grootboekRijen(wacht) + '</div>' +
       (web ? '' : '<button type="button" class="hoofdknop hoofdknop-start" data-actie="start-rit">' + ic('play') + '<span>Start rit</span></button><p class="noot">Een rit opnemen kan ook zonder internet.</p>');
-    return schil(ctx, inhoud);
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
   R.laden = function (ctx) {
     var rijen = '';
@@ -958,7 +957,7 @@
       '<p class="laden-tekst" role="status">' + logoMerk('laden-merk') + '<span>Even geduld. Je ritten worden opgehaald.</span></p>' +
       '<div class="totalen skelet-platen" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
       '<div class="leeg-vel" aria-hidden="true">' + gbKop() + rijen + '</div>';
-    return schil(ctx, inhoud);
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
   R.fout = function (ctx) {
     var web = ctx.vorm === 'web', r = RK.ritById('r22');
@@ -970,7 +969,7 @@
       '<div class="grootboek grootboek-los">' + grootboekRijen([r]) + '</div>' +
       '<div class="knoppen-stapel"><a class="hoofdknop" href="#herstel" data-ga="herstel">' + ic('herstel') + '<span>Opnieuw proberen</span></a>' +
       '<a class="knop" href="#home" data-ga="home">Later</a></div>';
-    return schil(ctx, inhoud);
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
   R.herstel = function (ctx) {
     var web = ctx.vorm === 'web';
@@ -979,7 +978,7 @@
       (web ? '' : '<li>' + ic('vinkrond') + '<div><p><strong>Je rit van vanochtend is hersteld</strong> na het afsluiten van de app.</p><p class="noot">Thuis → Klant Noord · 07:51–08:14 · niets is verloren.</p></div></li>') +
       '<li>' + ic('vinkrond') + '<div><p><strong>Verbinding terug: 1 rit verstuurd.</strong></p><p class="noot">Status: Centraal ontvangen. Niets is dubbel.</p></div></li></ul>' +
       '<a class="hoofdknop" href="#ritten" data-ga="ritten">' + ic('boek') + '<span>Naar je ritten</span></a>';
-    return schil(ctx, inhoud);
+    return schil(ctx, inhoud, { kl: 'blad-smal' });
   };
 
   /* ---------- Acties ---------- */
