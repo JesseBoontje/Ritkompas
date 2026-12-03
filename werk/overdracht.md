@@ -1,6 +1,6 @@
 # Overdracht RitKompas
 
-Laatst bijgewerkt: 2026-12-02 20:45 UTC (fase 1, bezig)
+Laatst bijgewerkt: 2026-12-03 05:10 UTC (fase 1, keuring en oplevering)
 
 ## Waar Jesse om vroeg (samengevat in zijn woorden)
 "Maak eerst drie duidelijk verschillende visuele ontwerprichtingen. De eigenaar kiest daarna één
@@ -11,14 +11,13 @@ Eenvoudig genoeg voor de vader van de eigenaar. Volledige opdracht: zie de eerst
 sessie; de kern staat in `ontwerp/gedeeld/CONTRACT.md`.
 
 ## Stand
-- Gedeelde basis af: `ontwerp/gedeeld/` (voorbeelddata, kern, Willys-tekening, contract).
-- Drie richtingen in aanbouw door aannemers op lokale branches `functie/ritkompas-ontwerp-a|b|c`
-  (worktrees onder `.claude/worktrees/`, niet gepusht). Om 18:44 UTC stopten alle drie door de
-  5-uurslimiet van het abonnement; om 20:40 UTC hervat. Bij een nieuwe sessie zijn die lokale
-  worktrees weg: dan de drie richtingen opnieuw laten bouwen volgens `ontwerp/gedeeld/CONTRACT.md`
-  (werkbon per richting: zie onderaan).
-- Daarna: samenvoegen in deze branch, `node ontwerp/tools/schermafdrukken.js`, overzichtspagina
-  `ontwerp/index.html`, keurmeester, publiceren als privé-artifact (link voor de iPhone), draft-PR.
+- Gedeelde basis: `ontwerp/gedeeld/` (voorbeelddata, kern, Willys-tekening, contract).
+- Drie richtingen af als ontwerp en samengevoegd in deze branch: `ontwerp/a-veldlogboek/`,
+  `ontwerp/b-terrein/`, `ontwerp/c-instrument/`. De lokale aannemersbranches zijn niet meer nodig.
+- Keuzeoverzicht `ontwerp/index.html` en onderbouwing `ontwerp/README.md` geschreven.
+- Schermafdrukken: `node ontwerp/tools/schermafdrukken.js <losse-map>` → `ontwerp/beelden/`.
+- Nog te doen in fase 1: keurmeester-rapport verwerken, beelden opnieuw maken, privé-artifact
+  publiceren (link voor Jesse), draft-PR openen, Jesse laten kiezen.
 
 ## Besluiten van Jesse
 - (nog geen) — wacht op keuze van één richting.
