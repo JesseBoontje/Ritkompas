@@ -44,7 +44,7 @@ async function klaar(page) {
     fs.mkdirSync(uit, { recursive: true });
 
     // iPhone-app en mobiele website
-    const tel = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    const tel = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'nl-NL' });
     const p = await tel.newPage();
     p.on('pageerror', e => fouten.push(r.map + ': ' + e.message));
     p.on('console', m => { if (m.type() === 'error') fouten.push(r.map + ': ' + m.text()); });
@@ -68,7 +68,7 @@ async function klaar(page) {
     await tel.close();
 
     // Desktopwebsite
-    const bureau = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    const bureau = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: 'nl-NL' });
     const d = await bureau.newPage();
     d.on('pageerror', e => fouten.push(r.map + ' desktop: ' + e.message));
     for (const id of DESKTOP) {
@@ -99,7 +99,8 @@ async function klaar(page) {
         'figcaption{margin-top:10px;font-weight:600;font-size:15px}</style>' +
         '<h1>RitKompas — richting ' + r.naam + '</h1><p>iPhone-formaat 390 × 844 · prototype met voorbeeldgegevens · ' +
         (naam === 'website' ? 'mobiele website (opnemen kan alleen in de app)' : 'iPhone-app') + '</p><div class="g">' + kaarten + '</div>';
-      await b.setContent(html);
+      fs.writeFileSync(path.join(LOS, '_bord.html'), html);
+      await b.goto('file://' + path.join(LOS, '_bord.html'));
       await b.waitForTimeout(300);
       await b.screenshot({ path: path.join(BEELDEN, r.map + '-bord-' + naam + '.jpg'), type: 'jpeg', quality: 80, fullPage: true });
     }
@@ -113,7 +114,8 @@ async function klaar(page) {
       'figure{margin:0}img{width:330px;height:714px;display:block;border-radius:38px;border:6px solid #0d0e0e;background:#fff}' +
       'figcaption{margin-top:10px;font-weight:700;font-size:17px}</style>' +
       '<h1>Vergelijking: ' + (titels[id] || id) + '</h1><div class="g">' + kaarten + '</div>';
-    await b.setContent(html);
+    fs.writeFileSync(path.join(LOS, '_bord.html'), html);
+    await b.goto('file://' + path.join(LOS, '_bord.html'));
     await b.waitForTimeout(300);
     await b.screenshot({ path: path.join(BEELDEN, 'vergelijking-' + id + '.jpg'), type: 'jpeg', quality: 80, fullPage: true });
   }

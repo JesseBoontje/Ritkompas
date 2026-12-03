@@ -30,9 +30,11 @@ geladen. In de echte app worden ze zelf meegeleverd, zodat er geen verzoeken naa
 
 | Richting | Lettertypen |
 |---|---|
-| A · Veldlogboek | zie hieronder (ingevuld na oplevering) |
-| B · Terrein | zie hieronder (ingevuld na oplevering) |
-| C · Instrument | zie hieronder (ingevuld na oplevering) |
+| A · Veldlogboek | Big Shoulders Stencil Display (koppen), Public Sans (tekst), IBM Plex Mono (getallen) |
+| B · Terrein | Barlow Condensed (koppen en labels), Barlow (tekst) |
+| C · Instrument | Atkinson Hyperlegible Next (koppen en tekst), Atkinson Hyperlegible Mono (getallen) |
+
+Atkinson Hyperlegible is ontworpen door het Braille Institute voor mensen die slecht zien.
 
 ## Merken
 
