@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RitKompas ontwerpkeuze</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+/* Indeling: één leeskolom voor uitleg, brede banden voor beelden; per richting een eigen kleurstrook als herkenning. */
+:root {
+  --grond: #EEECE7; --vlak: #FFFFFF; --inkt: #191B1A; --zacht: #545855; --lijn: #D6D2C8; --nadruk: #1F4D3F; --nadruk-tekst: #FFFFFF;
+  --a-1: #4B5320; --a-2: #ECE4CF; --b-1: #1C211F; --b-2: #E2A93B; --c-1: #0E1011; --c-2: #E6E8E6;
+  --letter: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --grond: #121413; --vlak: #1C1F1D; --inkt: #ECEAE4; --zacht: #A8ACA7; --lijn: #30342F; --nadruk: #9CCDB9; --nadruk-tekst: #0E1A15; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --grond: #121413; --vlak: #1C1F1D; --inkt: #ECEAE4; --zacht: #A8ACA7; --lijn: #30342F; --nadruk: #9CCDB9; --nadruk-tekst: #0E1A15; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--grond); color: var(--inkt); font: 400 1.0625rem/1.55 var(--letter);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kolom { max-width: 68rem; margin: 0 auto; }
+.lees { max-width: 42rem; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 4.4vw, 2.2rem); font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; }
+a { color: inherit; }
+.oog { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--zacht); }
+.kop { padding-block: 2.5rem 1.5rem; display: grid; gap: 1rem; }
+.kop .lead { font-size: 1.2rem; color: var(--zacht); max-width: 40rem; }
+.let-op { display: inline-flex; gap: .6rem; align-items: flex-start; background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--r); padding: .8rem 1rem; max-width: 42rem; font-size: .98rem; }
+.let-op svg { flex: none; margin-top: .15rem; }
+
+.kiezers { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; padding-block: 1rem 2rem; }
+.kiezer { background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--r); overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; min-width: 0; }
+.kiezer .strook { height: 10px; }
+.kiezer .in { padding: 1rem 1.1rem 1.2rem; display: grid; gap: .4rem; align-content: start; }
+.kiezer .naam { font-size: 1.3rem; font-weight: 800; }
+.kiezer .zin { color: var(--zacht); font-size: .98rem; }
+.kiezer:focus-visible, .knop:focus-visible, .pijl:focus-visible, .groot-knop:focus-visible, .rol:focus-visible { outline: 3px solid var(--nadruk); outline-offset: 3px; }
+.strook-a { background: linear-gradient(90deg, var(--a-1) 0 70%, var(--a-2) 70%); }
+.strook-b { background: linear-gradient(90deg, var(--b-1) 0 70%, var(--b-2) 70%); }
+.strook-c { background: linear-gradient(90deg, var(--c-2) 0 55%, var(--c-1) 55% 85%, #F2B705 85%); }
+
+.richting { border-top: 1px solid var(--lijn); padding-block: 2.5rem 2.5rem; display: grid; gap: 1.25rem; }
+.richting header { display: grid; gap: .6rem; }
+.label { display: inline-flex; align-items: center; gap: .5rem; }
+.label i { width: 1rem; height: 1rem; border-radius: 4px; display: inline-block; }
+.knoppen { display: flex; flex-wrap: wrap; gap: .75rem; }
+.knop { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: .75rem 1.25rem; border-radius: 12px; font-weight: 700; text-decoration: none; border: 2px solid var(--nadruk); }
+.knop.vol { background: var(--nadruk); color: var(--nadruk-tekst); }
+.knop.leeg { color: var(--inkt); background: transparent; border-color: var(--lijn); }
+
+.rol-wrap { position: relative; min-width: 0; }
+.rol { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; scrollbar-width: thin; }
+.rol figure { margin: 0; flex: 0 0 auto; width: min(62vw, 240px); scroll-snap-align: start; }
+.rol img { width: 100%; height: auto; aspect-ratio: 390 / 844; display: block; border-radius: 22px; border: 4px solid #0D0E0E; background: #0D0E0E; }
+.rol figcaption, .bureau figcaption { font-size: .9rem; font-weight: 600; margin-top: .45rem; color: var(--zacht); }
+.pijlen { display: flex; gap: .5rem; justify-content: flex-end; }
+.pijl { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--lijn); background: var(--vlak); color: var(--inkt); font-size: 1.2rem; cursor: pointer; }
+
+.bureau { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
+.bureau figure { margin: 0; min-width: 0; }
+.groot-knop { display: block; width: 100%; padding: 0; border: 1px solid var(--lijn); border-radius: 10px; overflow: hidden; background: var(--vlak); cursor: zoom-in; }
+.groot-knop img { width: 100%; height: auto; aspect-ratio: 1440 / 900; display: block; }
+
+.weeg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.weeg > div { background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--r); padding: 1rem 1.1rem; }
+.weeg ul, .lijst { margin: .5rem 0 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+
+.advies { background: var(--vlak); border: 2px solid var(--nadruk); border-radius: var(--r); padding: 1.4rem 1.3rem; display: grid; gap: .8rem; max-width: 46rem; }
+.advies .keuze { font-size: 1.5rem; font-weight: 800; }
+
+.tabel-wrap { overflow-x: auto; border: 1px solid var(--lijn); border-radius: var(--r); background: var(--vlak); }
+table { border-collapse: collapse; width: 100%; min-width: 38rem; font-size: .98rem; }
+th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+th { font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--zacht); }
+tbody th { text-transform: none; letter-spacing: 0; font-size: .98rem; color: var(--inkt); font-weight: 700; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+
+.blok { border-top: 1px solid var(--lijn); padding-block: 2.5rem; display: grid; gap: 1rem; }
+.twee { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.twee > div { background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--r); padding: 1rem 1.1rem; }
+.ok, .nee { display: inline-block; font-weight: 800; }
+footer { border-top: 1px solid var(--lijn); padding-block: 1.5rem 3rem; color: var(--zacht); font-size: .95rem; display: grid; gap: .4rem; }
+
+dialog { border: 0; padding: 0; background: var(--vlak); color: var(--inkt); width: min(96vw, 1460px); max-height: 92vh; border-radius: 12px; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+.dlg-kop { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem .8rem; border-bottom: 1px solid var(--lijn); position: sticky; top: 0; background: var(--vlak); }
+.dlg-in { overflow: auto; max-height: calc(92vh - 64px); }
+.dlg-in img { display: block; width: 1440px; max-width: none; height: auto; }
+@media (min-width: 1500px) { .dlg-in img { width: 100%; } }
+@media (prefers-reduced-motion: no-preference) { .rol { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<div class="kolom">
+
+<header class="kop">
+  <p class="oog">RitKompas · fase 1 · ontwerp</p>
+  <h1>Kies één richting</h1>
+  <p class="lead">Drie complete ontwerpen met dezelfde schermen en dezelfde voorbeeldritten. Tik op een prototype en klik er zelf doorheen, zoals je vader het later zou gebruiken.</p>
+  <p class="let-op"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
+    <span>Dit is alleen ontwerp. Inloggen, GPS, opslaan en verzenden werken nog niet. Alle ritten, namen en bedragen zijn verzonnen voorbeelden.</span></p>
+</header>
+
+<nav class="kiezers" aria-label="De drie richtingen">
+  <a class="kiezer" href="#richting-a"><span class="strook strook-a"></span><span class="in"><span class="oog">Richting A</span><span class="naam">Veldlogboek</span><span class="zin">Licht, legergroen en papier. Je ritten als een stevig logboek uit de Willys-tijd.</span></span></a>
+  <a class="kiezer" href="#richting-b"><span class="strook strook-b"></span><span class="in"><span class="oog">Richting B</span><span class="naam">Terrein</span><span class="zin">Donker en buiten. De kaart eerst, met een kompas als startknop.</span></span></a>
+  <a class="kiezer" href="#richting-c"><span class="strook strook-c"></span><span class="in"><span class="oog">Richting C</span><span class="naam">Instrument</span><span class="zin">Licht aluminium met zwarte meters. Zo duidelijk als een dashboardklok.</span></span></a>
+</nav>
+
+<!-- ============ A ============ -->
+<section class="richting" id="richting-a" aria-labelledby="t-a">
+  <header>
+    <p class="oog label"><i style="background:var(--a-1)"></i>Richting A</p>
+    <h2 id="t-a">Veldlogboek</h2>
+    <p class="lees">Een rittenregistratie is een logboek. Deze richting maakt dat letterlijk: logboekpapier, legergroen, stempels voor privé en zakelijk, en geklonken typeplaatjes voor de tellerstand, zoals de plaatjes op het dashboard van een Willys MB.</p>
+  </header>
+  <div class="knoppen">
+    <a class="knop vol" href="a-veldlogboek/index.html#aanmelden">Open prototype A</a>
+    <a class="knop leeg" href="a-veldlogboek/index.html?vorm=web#home">Als mobiele website</a>
+  </div>
+  <div class="rol-wrap">
+    <div class="rol" tabindex="0" aria-label="Schermen richting A, schuif opzij" data-rol>
+      <figure><img src="beelden/a-veldlogboek-iphone-aanmelden.jpg" alt="Aanmelden met Willys-lijntekening" loading="lazy" width="390" height="844"><figcaption>Aanmelden</figcaption></figure>
+      <figure><img src="beelden/a-veldlogboek-iphone-home.jpg" alt="Home vóór de rit met grote knop Start rit" loading="lazy" width="390" height="844"><figcaption>Home vóór de rit</figcaption></figure>
+      <figure><img src="beelden/a-veldlogboek-iphone-home-rit.jpg" alt="Tijdens de rit met grote knop Stop rit" loading="lazy" width="390" height="844"><figcaption>Tijdens de rit</figcaption></figure>
+      <figure><img src="beelden/a-veldlogboek-iphone-soort.jpg" alt="Privé of zakelijk kiezen" loading="lazy" width="390" height="844"><figcaption>Privé of zakelijk</figcaption></figure>
+      <figure><img src="beelden/a-veldlogboek-iphone-ritten.jpg" alt="Rittenlijst met totalen" loading="lazy" width="390" height="844"><figcaption>Rittenlijst</figcaption></figure>
+      <figure><img src="beelden/a-veldlogboek-iphone-rit.jpg" alt="Ritdetail met kaart en GPS-gat" loading="lazy" width="390" height="844"><figcaption>Ritdetail</figcaption></figure>
+      <figure><img src="beelden/a-veldlogboek-iphone-declaratie.jpg" alt="Declaratie aan De Voetel" loading="lazy" width="390" height="844"><figcaption>Declaratie</figcaption></figure>
+      <figure><img src="beelden/a-veldlogboek-iphone-jeep.jpg" alt="Mijn Jeep met tellerstand" loading="lazy" width="390" height="844"><figcaption>Mijn Jeep</figcaption></figure>
+    </div>
+    <div class="pijlen"><button class="pijl" type="button" data-schuif="-1" aria-label="Vorige schermen">←</button><button class="pijl" type="button" data-schuif="1" aria-label="Volgende schermen">→</button></div>
+  </div>
+  <div class="bureau">
+    <figure><button class="groot-knop" type="button" data-groot="beelden/a-veldlogboek-desktop-ritten.jpg" aria-label="Vergroot: rittenlijst op de computer"><img src="beelden/a-veldlogboek-desktop-ritten.jpg" alt="Rittenlijst als grootboek op de computer" loading="lazy" width="1440" height="900"></button><figcaption>Computer: logboek met kolommen en de gekozen rit ernaast</figcaption></figure>
+    <figure><button class="groot-knop" type="button" data-groot="beelden/a-veldlogboek-desktop-declaratie.jpg" aria-label="Vergroot: declaratie op de computer"><img src="beelden/a-veldlogboek-desktop-declaratie.jpg" alt="Declaratie op de computer" loading="lazy" width="1440" height="900"></button><figcaption>Computer: declaratie als document</figcaption></figure>
+  </div>
+  <div class="weeg">
+    <div><h3>Sterk</h3><ul><li>Past het best bij wat de app is: een logboek dat moet kloppen.</li><li>Licht thema, goed leesbaar buiten.</li><li>Meeste Willys-karakter, zonder kitsch.</li></ul></div>
+    <div><h3>Let op</h3><ul><li>Stencilletters alleen voor koppen; lopende tekst blijft gewoon.</li><li>Veel details (stempels, plaatjes): bij de bouw strak houden.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="richting" id="richting-b" aria-labelledby="t-b">
+  <header>
+    <p class="oog label"><i style="background:var(--b-2)"></i>Richting B</p>
+    <h2 id="t-b">Terrein</h2>
+    <p class="lees">Kaart eerst. Een donkere hoogtekaart met zand, rots en modder, en een kompas als startknop onder je duim. De Willys staat als silhouet op de horizon. Het sterkst in sfeer en het best voorbereid op routes plannen met TomTom later.</p>
+  </header>
+  <div class="knoppen">
+    <a class="knop vol" href="b-terrein/index.html#aanmelden">Open prototype B</a>
+    <a class="knop leeg" href="b-terrein/index.html?vorm=web#home">Als mobiele website</a>
+  </div>
+  <div class="rol-wrap">
+    <div class="rol" tabindex="0" aria-label="Schermen richting B, schuif opzij" data-rol>
+      <figure><img src="beelden/b-terrein-iphone-aanmelden.jpg" alt="Aanmelden met terrein en Willys-silhouet" loading="lazy" width="390" height="844"><figcaption>Aanmelden</figcaption></figure>
+      <figure><img src="beelden/b-terrein-iphone-home.jpg" alt="Home met kaart en kompas-startknop" loading="lazy" width="390" height="844"><figcaption>Home vóór de rit</figcaption></figure>
+      <figure><img src="beelden/b-terrein-iphone-home-rit.jpg" alt="Tijdens de rit met stopknop" loading="lazy" width="390" height="844"><figcaption>Tijdens de rit</figcaption></figure>
+      <figure><img src="beelden/b-terrein-iphone-soort.jpg" alt="Privé of zakelijk kiezen" loading="lazy" width="390" height="844"><figcaption>Privé of zakelijk</figcaption></figure>
+      <figure><img src="beelden/b-terrein-iphone-ritten.jpg" alt="Rittenlijst met totalen" loading="lazy" width="390" height="844"><figcaption>Rittenlijst</figcaption></figure>
+      <figure><img src="beelden/b-terrein-iphone-rit.jpg" alt="Ritdetail met kaart en GPS-gat" loading="lazy" width="390" height="844"><figcaption>Ritdetail</figcaption></figure>
+      <figure><img src="beelden/b-terrein-iphone-declaratie.jpg" alt="Declaratie aan De Voetel" loading="lazy" width="390" height="844"><figcaption>Declaratie</figcaption></figure>
+      <figure><img src="beelden/b-terrein-iphone-jeep.jpg" alt="Mijn Jeep met tellerstand" loading="lazy" width="390" height="844"><figcaption>Mijn Jeep</figcaption></figure>
+    </div>
+    <div class="pijlen"><button class="pijl" type="button" data-schuif="-1" aria-label="Vorige schermen">←</button><button class="pijl" type="button" data-schuif="1" aria-label="Volgende schermen">→</button></div>
+  </div>
+  <div class="bureau">
+    <figure><button class="groot-knop" type="button" data-groot="beelden/b-terrein-desktop-ritten.jpg" aria-label="Vergroot: rittenlijst op de computer"><img src="beelden/b-terrein-desktop-ritten.jpg" alt="Rittenlijst met grote kaart op de computer" loading="lazy" width="1440" height="900"></button><figcaption>Computer: lijst links, grote kaart rechts</figcaption></figure>
+    <figure><button class="groot-knop" type="button" data-groot="beelden/b-terrein-desktop-declaratie.jpg" aria-label="Vergroot: declaratie op de computer"><img src="beelden/b-terrein-desktop-declaratie.jpg" alt="Declaratie op de computer" loading="lazy" width="1440" height="900"></button><figcaption>Computer: declaratie</figcaption></figure>
+  </div>
+  <div class="weeg">
+    <div><h3>Sterk</h3><ul><li>Meeste offroad-sfeer en echt eigen karakter.</li><li>Kaart en route staan centraal: klaar voor TomTom later.</li><li>Korte intro die je kunt overslaan.</li></ul></div>
+    <div><h3>Let op</h3><ul><li>Donker: in fel zonlicht minder prettig dan een licht scherm.</li><li>Meer beeld en lagen: voor je vader iets drukker dan A en C.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="richting" id="richting-c" aria-labelledby="t-c">
+  <header>
+    <p class="oog label"><i style="background:var(--c-1)"></i>Richting C</p>
+    <h2 id="t-c">Instrument</h2>
+    <p class="lees">Een licht instrumentenpaneel van geborsteld aluminium met zwarte meters en tellerrollen. Geen tabbalk: één grote startknop en vier grote tegels, en op elk scherm een knop terug naar Start. De letter is gemaakt voor mensen die slecht zien.</p>
+  </header>
+  <div class="knoppen">
+    <a class="knop vol" href="c-instrument/index.html#aanmelden">Open prototype C</a>
+    <a class="knop leeg" href="c-instrument/index.html?vorm=web#home">Als mobiele website</a>
+  </div>
+  <div class="rol-wrap">
+    <div class="rol" tabindex="0" aria-label="Schermen richting C, schuif opzij" data-rol>
+      <figure><img src="beelden/c-instrument-iphone-aanmelden.jpg" alt="Aanmelden met gegraveerd Willys-plaatje" loading="lazy" width="390" height="844"><figcaption>Aanmelden</figcaption></figure>
+      <figure><img src="beelden/c-instrument-iphone-home.jpg" alt="Home met tellerrollen en grote startknop" loading="lazy" width="390" height="844"><figcaption>Home vóór de rit</figcaption></figure>
+      <figure><img src="beelden/c-instrument-iphone-home-rit.jpg" alt="Tijdens de rit met stopknop" loading="lazy" width="390" height="844"><figcaption>Tijdens de rit</figcaption></figure>
+      <figure><img src="beelden/c-instrument-iphone-soort.jpg" alt="Privé of zakelijk kiezen" loading="lazy" width="390" height="844"><figcaption>Privé of zakelijk</figcaption></figure>
+      <figure><img src="beelden/c-instrument-iphone-ritten.jpg" alt="Rittenlijst met meters" loading="lazy" width="390" height="844"><figcaption>Rittenlijst</figcaption></figure>
+      <figure><img src="beelden/c-instrument-iphone-rit.jpg" alt="Ritdetail met kaart en GPS-gat" loading="lazy" width="390" height="844"><figcaption>Ritdetail</figcaption></figure>
+      <figure><img src="beelden/c-instrument-iphone-declaratie.jpg" alt="Declaratie aan De Voetel met statusmeter" loading="lazy" width="390" height="844"><figcaption>Declaratie</figcaption></figure>
+      <figure><img src="beelden/c-instrument-iphone-jeep.jpg" alt="Mijn Jeep met tellerrollen" loading="lazy" width="390" height="844"><figcaption>Mijn Jeep</figcaption></figure>
+    </div>
+    <div class="pijlen"><button class="pijl" type="button" data-schuif="-1" aria-label="Vorige schermen">←</button><button class="pijl" type="button" data-schuif="1" aria-label="Volgende schermen">→</button></div>
+  </div>
+  <div class="bureau">
+    <figure><button class="groot-knop" type="button" data-groot="beelden/c-instrument-desktop-home.jpg" aria-label="Vergroot: overzicht op de computer"><img src="beelden/c-instrument-desktop-home.jpg" alt="Instrumentenbord op de computer" loading="lazy" width="1440" height="900"></button><figcaption>Computer: instrumentenbord</figcaption></figure>
+    <figure><button class="groot-knop" type="button" data-groot="beelden/c-instrument-desktop-ritten.jpg" aria-label="Vergroot: rittenlijst op de computer"><img src="beelden/c-instrument-desktop-ritten.jpg" alt="Rittenlijst op de computer" loading="lazy" width="1440" height="900"></button><figcaption>Computer: rittentabel met meters</figcaption></figure>
+  </div>
+  <div class="weeg">
+    <div><h3>Sterk</h3><ul><li>Het eenvoudigst: niemand kan verdwalen.</li><li>Grootste knoppen en de best leesbare letter.</li><li>Tellerrollen maken de kilometerstand meteen duidelijk.</li></ul></div>
+    <div><h3>Let op</h3><ul><li>Minder Jeep- en buitengevoel dan A en B.</li><li>Zonder tabbalk ben je één tik verder van de andere onderdelen.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ Advies ============ -->
+<section class="blok" aria-labelledby="t-advies">
+  <p class="oog">Mijn advies</p>
+  <div class="advies">
+    <h2 id="t-advies" class="keuze">Richting A · Veldlogboek</h2>
+    <p>Een rittenregistratie moet vooral kloppen en controleerbaar zijn. Het logboek maakt dat zichtbaar: elke rit een regel, elke keuze een stempel, de tellerstand op een vast plaatje. Het lichte thema leest goed in de auto en buiten, en de Willys geeft karakter zonder dat het een speeltje wordt.</p>
+    <p><strong>Alternatief:</strong> weegt eenvoud voor je vader het zwaarst, kies dan C. B is het mooist als sfeer, maar donker en drukker; dat raad ik af als dagelijkse app.</p>
+  </div>
+</section>
+
+<section class="blok" aria-labelledby="t-verg">
+  <h2 id="t-verg">Naast elkaar</h2>
+  <div class="tabel-wrap">
+    <table>
+      <thead><tr><th scope="col">Wat</th><th scope="col">A · Veldlogboek</th><th scope="col">B · Terrein</th><th scope="col">C · Instrument</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sfeer</th><td>Willys, logboek, legergroen</td><td>Offroad, kaart, schemering</td><td>Dashboard, aluminium, meters</td></tr>
+        <tr><th scope="row">Kleur</th><td>Licht</td><td>Donker</td><td>Licht</td></tr>
+        <tr><th scope="row">Navigatie op de iPhone</th><td>Tabbalk onderin (4)</td><td>Zwevende balk boven de kaart (4)</td><td>Start-scherm met tegels, overal "← Start"</td></tr>
+        <tr><th scope="row">Eenvoud voor je vader</th><td>Goed</td><td>Redelijk</td><td>Best</td></tr>
+        <tr><th scope="row">Leesbaar in de zon</th><td>Goed</td><td>Minder</td><td>Goed</td></tr>
+        <tr><th scope="row">Kaart en routes</th><td>Kaart als stafkaart</td><td>Kaart staat centraal</td><td>Strakke lichte kaart</td></tr>
+        <tr><th scope="row">Computer</th><td>Grootboektabel + detail</td><td>Grote kaart + paneel</td><td>Instrumentenbord + tabel</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="blok" aria-labelledby="t-echt">
+  <h2 id="t-echt">Wat werkt echt, wat is ontwerp</h2>
+  <div class="twee">
+    <div><h3><span class="ok">Werkt in het prototype</span></h3>
+      <ul class="lijst"><li>Klikken tussen alle 24 schermen, in alle drie de richtingen.</li><li>Een rit starten, stoppen en privé of zakelijk kiezen (nagebootst).</li><li>Rekenwerk op de voorbeeldritten: totalen, verschil met de teller (15 km), vergoeding (€ 68,52 bij het voorbeeldtarief).</li><li>Een voorbeeld-CSV voor Excel.</li></ul></div>
+    <div><h3><span class="nee">Alleen ontwerp, werkt nog niet</span></h3>
+      <ul class="lijst"><li>Inloggen, wachtwoordmail, accounts wisselen.</li><li>GPS-opname, automatisch starten en stoppen, Siri, Apple Opdrachten, CarPlay.</li><li>Opslaan, offline bewaren en verzenden.</li><li>Declaratie versturen, PDF-rapport, mail of Copilot.</li><li>TomTom-kaarten en navigatie, OBD2.</li></ul></div>
+  </div>
+</section>
+
+<section class="blok" aria-labelledby="t-herkomst">
+  <h2 id="t-herkomst">Beelden, letters en toegankelijkheid</h2>
+  <div class="twee">
+    <div><h3>Herkomst</h3>
+      <ul class="lijst"><li>De Willys MB is een eigen tekening op schaal (wielbasis 2,03 m). Zonder logo's of markeringen.</li><li>Kaarten, terrein en texturen: eigen werk. Geen foto's van internet, geen AI-beelden, geen Jeep-logo.</li><li>Lettertypen: Google Fonts, open licentie.</li><li>Een eigen foto van je Jeep kan later; nu staat daar een gemarkeerde lege plek.</li></ul></div>
+    <div><h3>Toegankelijkheid</h3>
+      <ul class="lijst"><li>Contrast volgens de webrichtlijn (AA), grote knoppen van minstens 48 pixels.</li><li>Status altijd met tekst of icoon, nooit alleen kleur.</li><li>Geen animatie als je iPhone "Verminder beweging" aan heeft.</li><li>Uitkomst van de keuring staat in de beschrijving van de pull request.</li></ul></div>
+  </div>
+</section>
+
+<section class="blok" aria-labelledby="t-stap">
+  <h2 id="t-stap">Volgende stap</h2>
+  <p class="lees">Kies één richting. Daarna maak ik een plan voor de echte app. Eerder wordt er niets gebouwd, gekoppeld of gepubliceerd.</p>
+</section>
+
+<footer>
+  <p>RitKompas is een eigen app en is niet verbonden aan Jeep of Stellantis.</p>
+  <p>Prototype met voorbeeldgegevens · december 2026</p>
+</footer>
+</div>
+
+<dialog id="groot" aria-label="Vergrote schermafdruk">
+  <div class="dlg-kop"><strong>Computerweergave</strong><button class="knop leeg" type="button" data-sluit>Sluiten</button></div>
+  <div class="dlg-in"><img id="groot-img" alt="Vergrote schermafdruk op de computer"></div>
+</dialog>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-schuif]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var rol = b.closest('.rol-wrap').querySelector('[data-rol]');
+      rol.scrollBy({ left: Number(b.getAttribute('data-schuif')) * rol.clientWidth * 0.8 });
+    });
+  });
+  document.querySelectorAll('[data-rol]').forEach(function (rol) {
+    rol.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rol.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * rol.clientWidth * 0.8 }); }
+    });
+  });
+  var dlg = document.getElementById('groot'), img = document.getElementById('groot-img');
+  document.querySelectorAll('[data-groot]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!dlg.showModal) return;
+      img.src = b.getAttribute('data-groot');
+      img.alt = b.getAttribute('aria-label').replace('Vergroot: ', '');
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-sluit]')) dlg.close(); });
+})();
+</script>
+</body>
+</html>
