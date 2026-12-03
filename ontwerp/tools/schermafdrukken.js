@@ -35,7 +35,7 @@ async function klaar(page) {
 
 (async () => {
   fs.mkdirSync(BEELDEN, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--lang=nl-NL'], env: { ...process.env, LANG: 'nl_NL.UTF-8', LANGUAGE: 'nl' } });
   const titels = {};
   const fouten = [];
 

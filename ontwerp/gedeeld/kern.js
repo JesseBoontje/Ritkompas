@@ -437,7 +437,7 @@
     cfg = c;
     cfg.root = cfg.root || document.getElementById('app');
     document.addEventListener('click', function (e) {
-      var el = e.target.closest('[data-ga],[data-rit],[data-actie]');
+      var el = e.target.closest('[data-ga]:not(form),[data-rit],[data-actie]');
       if (!el || el.closest('.rk-review')) return;
       if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href').charAt(0) !== '#') return;
       var actie = el.getAttribute('data-actie');

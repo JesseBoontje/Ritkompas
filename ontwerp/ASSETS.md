@@ -13,7 +13,7 @@ AI-gegenereerde beelden of merklogo's gebruikt.
 | Logo RitKompas (per richting een voorstel) | Eigen ontwerp per richting | Eigen werk | Voorstel; geen merkonderzoek gedaan. Geen Jeep-elementen (geen zevenspleten-grille, geen woordmerk). |
 | Eigen foto van de Jeep | Nog niet aanwezig | — | Gemarkeerde lege plek "Eigen foto toevoegen (later)". Alleen een foto van de eigenaar zelf, met zijn toestemming. |
 
-Bestaande "goedgekeurde projectbeelden": in de oude repository `zsj4j2s4df-pixel/Rittenregistratie`
+Bestaande "goedgekeurde projectbeelden": in de oude Rittenregistratie-repository
 staan geen beeldbestanden, alleen tekstdocumenten. De mock-ups die daarin worden beschreven bevatten
 het officiële Jeep-logo en een gegenereerde auto; die zijn bewust **niet** overgenomen.
 

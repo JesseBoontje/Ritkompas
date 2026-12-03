@@ -26,7 +26,7 @@ sessie; de kern staat in `ontwerp/gedeeld/CONTRACT.md`.
 Na keuze van Jesse: functionele implementatie plannen (pas dan beginnen).
 
 ## Valkuilen
-- In Cloudflare-account "Jesseboontje@hotmail.com" (id 1aaa91af…) bestaat al een Worker `ritkompas`
+- In het Cloudflare-account van de eigenaar bestaat al een Worker `ritkompas`
   (alleen "Hello world", aangemaakt 1 dec 2026). Niet dubbel aanmaken; niet overschrijven zonder akkoord.
 - De GitHub-repo `jesseboontje/ritkompas` is **openbaar**. Nooit echte ritten, adressen of geheimen committen.
 - Wikimedia Commons is vanuit de cloudomgeving niet bereikbaar; beelden zijn eigen werk.

@@ -81,10 +81,10 @@ geen Jeep-logo, geen gesuggereerde samenwerking met Jeep of Stellantis.
 
 - **GitHub:** repository `JesseBoontje/Ritkompas` bestond al (leeg op de README na) en is **openbaar**.
   Daarom staan er alleen verzonnen voorbeeldgegevens in. Wil je hem privé maken: GitHub → Settings → Danger Zone.
-- **Cloudflare:** in het account `Jesseboontje@hotmail.com` staat al een Worker met de naam `ritkompas`
+- **Cloudflare:** in het Cloudflare-account van de eigenaar staat al een Worker met de naam `ritkompas`
   (een standaard "Hello world"). Die is **niet aangeraakt** en er is geen tweede gemaakt. Dat het account
-  bij dat e-mailadres hoort, blijkt alleen uit de accountnaam; meer kan ik vanaf hier niet bewijzen.
-- **Oude app:** de repository `zsj4j2s4df-pixel/Rittenregistratie` is alleen als naslag gelezen.
+  van de eigenaar is, blijkt alleen uit de accountnaam; meer kan ik vanaf hier niet bewijzen.
+- **Oude app:** de bestaande Rittenregistratie-repository is alleen als naslag gelezen.
   Niets gekopieerd, niets veranderd.
 - Er is **niets gepubliceerd** op Cloudflare en er zijn geen kosten gemaakt.
 

@@ -769,7 +769,7 @@
   R.jeep = function (ctx) {
     var v = D.voertuig, a = RK.aansluiting();
     var naamplaat = '<section class="plaat plaat--schroef naamplaat" aria-labelledby="k-voertuig"><div class="graveerplaat">' + RK.willys({ stijl: 'lijn', klasse: 'willys', titel: 'Gegraveerde lijntekening van een Willys MB, als sfeerbeeld' }) + '</div>' +
-      '<div class="naamplaat-tekst"><h2 class="gravure" id="k-voertuig">Voertuig</h2><p class="naamplaat-naam">' + esc(v.naam) + '</p><p>' + esc(v.model) + '</p><p class="klein">' + esc(v.modelNoot) + '</p>' +
+      '<div class="naamplaat-tekst"><h2 class="gravure" id="k-voertuig">Voertuig</h2><p class="naamplaat-naam">' + esc(v.naam) + '</p><p>' + esc(v.model) + '</p><p class="klein">' + esc(v.modelNoot) + '</p><p class="klein willys-noot">Tekening: Willys MB (1941–1945) als sfeerbeeld, niet jouw auto.</p>' +
       '<p class="kenteken" aria-label="Kenteken ' + esc(v.kenteken) + '"><span class="kenteken-nl" aria-hidden="true">NL</span><span aria-hidden="true">' + esc(v.kenteken) + '</span></p><p class="klein">' + esc(v.eigendom) + '</p></div></section>';
     var foto = '<div class="fotoplek">' + ic('camera') + '<p><strong>Eigen foto toevoegen (later)</strong><span class="klein">Hier komt straks een foto van je eigen Jeep.</span></p></div>';
     var teller = '<section class="instrument jeep-teller" aria-labelledby="k-teller">' + tellerBlok() +

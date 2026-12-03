@@ -670,7 +670,7 @@ ins { text-decoration: none; padding: 0 .25rem; background: rgba(75, 83, 32, .15
 .doc-nummer { display: flex; gap: 1.2rem; margin: 0; }
 .doc-nummer dt, .doc-gegevens dt { font: 800 .8125rem/1.3 var(--font-tekst); letter-spacing: .1em; text-transform: uppercase; color: var(--messing-tekst); }
 .doc-nummer dd { margin: 0; font-weight: 600; }
-.doc-stempel { align-self: center; padding: .15rem .6rem; border: 3px solid rgba(158, 43, 31, .5); border-radius: 4px; color: rgba(158, 43, 31, .55); font: 800 1.1rem/1.1 var(--font-kop); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-8deg); pointer-events: none; }
+.doc-stempel { align-self: center; padding: .15rem .6rem; border: 3px solid var(--rood); border-radius: 4px; color: var(--rood); font: 800 1.1rem/1.1 var(--font-kop); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-8deg); pointer-events: none; }
 .doc-gegevens { display: grid; gap: .5rem; margin: .9rem 0 0; }
 .doc-gegevens > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .6rem; }
 .doc-gegevens dd { margin: 0; }

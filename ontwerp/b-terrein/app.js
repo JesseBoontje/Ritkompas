@@ -1201,13 +1201,13 @@
   }
   R.jeep = function (ctx) {
     if (ctx.breed) {
-      var h = '<div class="d-horizon">' + horizon({ willys: true, vb: '0 150 800 320', par: 'xMidYMid slice', willysB: 200 }) + '<div class="d-horizon-tekst"><p class="bordje">' + ico('meter') + 'Voertuig</p><h1>Mijn Jeep</h1><p>' + esc(D.voertuig.model) + ' · ' + esc(D.voertuig.kenteken) + '</p></div></div>' +
+      var h = '<div class="d-horizon">' + horizon({ willys: true, vb: '0 150 800 320', par: 'xMidYMid slice', willysB: 200 }) + '<div class="d-horizon-tekst"><p class="bordje">' + ico('meter') + 'Voertuig</p><h1>Mijn Jeep</h1><p>' + esc(D.voertuig.model) + ' · ' + esc(D.voertuig.kenteken) + '</p><p class="willys-noot">Sfeertekening van een Willys MB (1941–1945), niet jouw auto.</p></div></div>' +
         '<div class="d-kolommen d-k3"><div class="d-kolom"><div class="blok"><h2>Voertuig</h2>' + voertuigBlok() + '</div></div>' +
         '<div class="d-kolom"><div class="blok">' + tellerBlok() + '</div><div class="blok">' + aansluitingBlok() + '</div></div>' +
         '<div class="d-kolom"><div class="blok">' + historieBlok() + '</div></div></div>' + protoRegel();
       return lytDBreed(ctx, { actief: 'jeep', html: h });
     }
-    var s = '<p class="bordje">' + ico('meter') + 'Voertuig</p><h1>Mijn Jeep</h1>' + tellerBlok() + aansluitingBlok() +
+    var s = '<p class="bordje">' + ico('meter') + 'Voertuig</p><h1>Mijn Jeep</h1><p class="meta willys-noot">De tekening hierboven is een Willys MB (1941–1945) als sfeerbeeld, niet jouw auto.</p>' + tellerBlok() + aansluitingBlok() +
       '<h2 class="kopje">Voertuig</h2>' + voertuigBlok() + historieBlok() + protoRegel();
     return '<div class="s s-jeep"><div class="jeep-band">' + horizon({ willys: true, willysB: 200 }) + kopMobiel(ctx, {}) + '</div>' +
       '<main class="sheet"><div class="greep" aria-hidden="true"></div>' + s + '</main>' + tabbalk(ctx, 'jeep') + '</div>';
@@ -1323,7 +1323,7 @@
       '<p style="margin-top:10px">' + (web ? 'De website toont wat al geladen was. Ritten die je iPhone opneemt, blijven daar bewaard en komen vanzelf door.' : 'Geen zorgen. Opnemen werkt gewoon. Ritten blijven op deze iPhone bewaard en gaan vanzelf weg zodra er weer verbinding is.') + '</p>' +
       '<div class="notitie">' + ico('klok') + '<p><b>' + meer(n, 'rit wacht', 'ritten wachten') + '</b> op verzending. Nooit dubbel.</p></div>' +
       '<h2 class="kopje">Wacht op verzending</h2>' + ritKaartje(r) + ritLadder(r) + protoRegel();
-    var chip = kaartTag('Geen internet · kaart uit geheugen', 'wolkUit');
+    var chip = kaartTag('Kaartvoorbeeld · geen internet', 'wolkUit');
     if (ctx.breed) return lytDKaart(ctx, { actief: 'home', paneel: s, kaart: dKaart({ positie: 'Thuis', focusAlles: true }), overlays: '<div class="kv-links">' + chip + '</div>', dim: true });
     if (web) return lytPagina(ctx, { actief: 'home', html: s });
     return lytVol(ctx, { actief: 'home', kaart: kaart({ formaat: 'vol', positie: 'Thuis', focusAlles: true }), chips: chip, knop: kompasKnop('start'), sheet: s });
@@ -1333,7 +1333,7 @@
       '<g class="naald"><path d="M48 12L55 48H41Z" fill="#E2A93B"/><path d="M48 84L55 48H41Z" fill="#8F8670"/></g><circle cx="48" cy="48" r="4" fill="#1C211F"/></svg>';
     var s = naald + '<h1 style="text-align:center;margin-top:12px">Ritten ophalen</h1><p class="meta" role="status" style="text-align:center;margin-top:8px">Even geduld. Dit duurt meestal een paar tellen.</p>' +
       '<div class="skelet" aria-hidden="true"><div class="sk sk--balk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>' + protoRegel();
-    if (ctx.breed) return lytDKaart(ctx, { actief: 'ritten', paneel: s, kaart: dKaart({ positie: 'Thuis', focusAlles: true }), overlays: '<div class="kv-links">' + kaartTag('Kaart laden') + '</div>', dim: true });
+    if (ctx.breed) return lytDKaart(ctx, { actief: 'ritten', paneel: s, kaart: dKaart({ positie: 'Thuis', focusAlles: true }), overlays: '<div class="kv-links">' + kaartTag('Kaartvoorbeeld · laden') + '</div>', dim: true });
     return lytPagina(ctx, { actief: 'ritten', html: '<div style="padding-top:20px">' + s + '</div>' });
   };
   R.fout = function (ctx) {
