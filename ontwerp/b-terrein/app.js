@@ -373,7 +373,8 @@
     s += '<g class="k-labels">';
     Object.keys(PLEK).forEach(function (naam) {
       var p = PLEK[naam], acc = accent.indexOf(naam) >= 0, f2 = acc ? px(16) : fs;
-      var rechts = p[0] > 300;
+      // Label links van de stip als het rechts buiten beeld zou vallen
+      var rechts = p[0] + px(14) + naam.length * f2 * 0.62 > vx + vw - px(20);
       s += '<text class="k-plaats' + (acc ? ' k-plaats--accent' : '') + '" x="' + r1(p[0] + (rechts ? -px(14) : px(14))) + '" y="' + r1(p[1] + px(5)) + '" font-size="' + f2 + '" stroke-width="' + px(4) + '" text-anchor="' + (rechts ? 'end' : 'start') + '">' + esc(naam.toUpperCase()) + '</text>';
     });
     s += '</g>';
@@ -861,7 +862,7 @@
     var soorten = [['alle', 'Alle'], ['zakelijk', 'Zakelijk'], ['prive', 'Privé'], ['open', 'Nog kiezen']];
     return '<div class="veld"><label for="maand">Periode</label><select class="invoer" id="maand" data-wissel="maand" data-fs="maand">' +
       [['2026-11', 'November 2026'], ['2026-12', 'December 2026']].map(function (m) { return '<option value="' + m[0] + '"' + (RK.filter.maand === m[0] ? ' selected' : '') + '>' + m[1] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="chips chips--scroll" role="group" aria-label="Soort" style="margin-top:12px">' + soorten.map(function (s) {
+      '<div class="chips chips--wrap" role="group" aria-label="Soort" style="margin-top:12px">' + soorten.map(function (s) {
         return '<button class="chip" type="button" data-actie="filter-soort" data-waarde="' + s[0] + '" data-fs="fs-' + s[0] + '" aria-pressed="' + (RK.filter.soort === s[0]) + '">' + s[1] + '</button>';
       }).join('') +
       '<button class="chip" type="button" data-actie="filter-controle" data-fs="fs-controle" aria-pressed="' + staat.controle + '">' + ico('let') + 'Controle nodig (' + nCtrl + ')</button></div>';
@@ -1102,7 +1103,7 @@
     var kop = '<p class="bordje">' + ico('download') + 'Rapporten</p><h1>Rapporten downloaden</h1>';
     var keuze = '<div class="veld"><label for="rap-maand">Periode</label><select class="invoer" id="rap-maand" data-wissel="rap-maand" data-fs="rap-maand">' +
       [['2026-11', 'November 2026'], ['2026-12', 'December 2026 (tot nu)']].map(function (m) { return '<option value="' + m[0] + '"' + (staat.rapMaand === m[0] ? ' selected' : '') + '>' + m[1] + '</option>'; }).join('') + '</select></div>' +
-      '<fieldset class="segment" style="margin-top:16px"><legend>Wat komt erin</legend><div style="display:grid;gap:8px">' +
+      '<fieldset class="vinkgroep" style="margin-top:16px"><legend>Wat komt erin</legend><div style="display:grid;gap:8px">' +
       vink({ titel: 'Zakelijke ritten', sub: 'Altijd', aan: true, uit: true }) +
       vink({ titel: 'Privéritten', sub: 'Voor je eigen overzicht', aan: staat.rapPrive, wissel: 'rap-prive' }) +
       vink({ titel: 'Tellerstanden per controle', aan: staat.rapTeller, wissel: 'rap-teller' }) +
